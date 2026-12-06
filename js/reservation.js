@@ -56,7 +56,7 @@
       return `
       <label class="room-option${off ? " is-unavailable" : ""}">
         <input type="radio" name="room" value="${r.id}" ${chosen === r.id ? "checked" : ""} ${off ? "disabled" : ""}>
-        <div class="plan">${r.image ? `<img src="${r.image}" alt="">` : window.BLUNI_PLAN(r.plan)}</div>
+        <div class="plan${r.image ? " plan--photo" : ""}">${r.image ? `<img src="${r.image}" alt="">` : window.BLUNI_PLAN(r.plan)}</div>
         <div>
           <h3>${r.name}</h3>
           <p>${r.floors}, ${r.size}㎡, ${r.bed}, 최대 ${r.max}명</p>

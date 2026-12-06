@@ -23,7 +23,7 @@
 
   <main id="main">
     <section class="page-top">
-      <img class="page-top__bg" src="images/exterior-night.jpg" alt="">
+      <img class="page-top__bg" src="images/room-junior.jpg" alt="">
       <div class="wrap">
         <span class="crumb"><a href="index.html">홈</a> / 객실</span>
         <h1>객실</h1>
@@ -52,7 +52,11 @@
     const W = window.BLUNI_WON;
     document.getElementById("room-list").innerHTML = window.BLUNI_ROOMS.map((r) => `
       <article class="room" id="${r.id}" aria-labelledby="t-${r.id}">
-        <div class="plan">${r.image ? `<img src="${r.image}" alt="${r.name} 객실">` : window.BLUNI_PLAN(r.plan)}</div>
+        ${r.image ? `
+        <div class="room__media">
+          <img src="${r.image}" alt="${r.name} 객실 내부" loading="lazy">
+          <div class="room__plan plan" aria-hidden="true">${window.BLUNI_PLAN(r.plan)}</div>
+        </div>` : `<div class="plan">${window.BLUNI_PLAN(r.plan)}</div>`}
         <div>
           <h2 id="t-${r.id}">${r.name}</h2>
           <span class="room__en">${r.en}</span>

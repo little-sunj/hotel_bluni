@@ -34,7 +34,7 @@
   if (teasers) {
     teasers.innerHTML = window.BLUNI_ROOMS.slice(0, 3).map((r) => `
       <a class="room-teaser" href="rooms.html#${r.id}" style="text-decoration:none">
-        <div class="plan">${r.image ? `<img src="${r.image}" alt="${r.name} 객실">` : window.BLUNI_PLAN(r.plan)}</div>
+        <div class="plan${r.image ? " plan--photo" : ""}">${r.image ? `<img src="${r.image}" alt="${r.name} 객실" loading="lazy">` : window.BLUNI_PLAN(r.plan)}</div>
         <h3>${r.name}</h3>
         <p>${r.short}</p>
         <p class="price">${r.floors}, ${r.size}㎡ · 1박 <span class="num">${window.BLUNI_WON(r.price)}</span>원부터</p>
