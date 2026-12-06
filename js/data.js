@@ -15,7 +15,7 @@ window.BLUNI = {
 
 /* ---------- 객실 ----------
    plan: 도면 종류 (deluxe / premier / junior / suite)
-   image: 객실 사진 경로. 객실 페이지에서는 사진 모서리에 작은 도면이 함께 나오고, 비워 두면 도면만 나옵니다. */
+   image: 객실 사진 경로 / planImage: 평면도 이미지 경로 (누르면 크게 보임). 둘 다 비워 두면 직접 그린 도면이 나옵니다. */
 window.BLUNI_ROOMS = [
   {
     id: "deluxe",
@@ -29,6 +29,7 @@ window.BLUNI_ROOMS = [
     price: 280000,
     plan: "deluxe",
     image: "images/room-deluxe.jpg",
+    planImage: "images/plan-deluxe.jpg",
     short: "출장 일정에 맞춘 넓은 데스크와 조용한 이면도로 쪽 창.",
     desc: "테헤란로에서 한 블록 물러난 덕분에 밤에도 차 소리가 멀리 들립니다. 창가 쪽 데스크는 노트북과 서류를 함께 펼쳐도 넉넉하고, 벨데스크에 미리 말씀해 주시면 다리미와 셔츠 행거를 객실에 준비해 둡니다."
   },
@@ -44,6 +45,7 @@ window.BLUNI_ROOMS = [
     price: 360000,
     plan: "premier",
     image: "images/room-premier.jpg",
+    planImage: "images/plan-premier.jpg",
     short: "창가 욕조에서 테헤란로 불빛을 내려다보는 고층 객실.",
     desc: "욕실을 창가로 옮겨 욕조에 몸을 담근 채 오피스 빌딩의 불이 하나씩 꺼지는 걸 볼 수 있습니다. 주말 호캉스 고객님들이 가장 먼저 찾으시는 객실입니다."
   },
@@ -59,6 +61,7 @@ window.BLUNI_ROOMS = [
     price: 620000,
     plan: "junior",
     image: "images/room-junior.jpg",
+    planImage: "images/plan-junior.jpg",
     short: "건물 모서리를 감싸는 두 면의 창과 분리된 거실.",
     desc: "침실과 거실이 미닫이문으로 나뉘어 있어 손님을 맞거나 늦게까지 일하기 좋습니다. 18층 투숙 고객님께는 20층 라운지 바 웰컴 드링크가 제공됩니다."
   },
@@ -74,6 +77,7 @@ window.BLUNI_ROOMS = [
     price: 1400000,
     plan: "suite",
     image: "images/room-suite.jpg",
+    planImage: "images/plan-suite.jpg",
     short: "다이닝룸과 서재를 갖춘 호텔에서 가장 높은 객실.",
     desc: "전용 엘리베이터 홀에서 바로 이어지는 19층의 단 두 객실 중 하나입니다. 체크인은 객실에서 진행되며, 머무시는 동안 담당 컨시어지가 일정을 함께 챙깁니다. 조용히 머물고 싶은 고객님을 위해 투숙 정보는 담당자 외에 공유되지 않습니다."
   }

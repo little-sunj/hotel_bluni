@@ -46,6 +46,14 @@
     </section>
   </main>
 
+  <dialog class="plan-dialog" id="plan-dialog" aria-labelledby="plan-dialog-title">
+    <div class="plan-dialog__head">
+      <h2 id="plan-dialog-title"></h2>
+      <button type="button" class="plan-dialog__close" id="plan-close">닫기</button>
+    </div>
+    <img id="plan-dialog-img" alt="">
+  </dialog>
+
   <footer id="site-footer"></footer>
 
   <script>
@@ -55,7 +63,11 @@
         ${r.image ? `
         <div class="room__media">
           <img src="${r.image}" alt="${r.name} 객실 내부" loading="lazy">
-          <div class="room__plan plan" aria-hidden="true">${window.BLUNI_PLAN(r.plan)}</div>
+          ${r.planImage
+            ? `<button class="room__plan room__plan--img" type="button" data-plan="${r.planImage}" data-name="${r.name}" aria-label="${r.name} 평면도 크게보기">
+                 <img src="${r.planImage}" alt="" loading="lazy"><span>크게보기</span>
+               </button>`
+            : `<div class="room__plan plan" aria-hidden="true">${window.BLUNI_PLAN(r.plan)}</div>`}
         </div>` : `<div class="plan">${window.BLUNI_PLAN(r.plan)}</div>`}
         <div>
           <h2 id="t-${r.id}">${r.name}</h2>
@@ -75,6 +87,19 @@
           </div>
         </div>
       </article>`).join("");
+
+    const dlg = document.getElementById("plan-dialog");
+    document.getElementById("room-list").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-plan]");
+      if (!b) return;
+      const img = document.getElementById("plan-dialog-img");
+      img.src = b.dataset.plan;
+      img.alt = `${b.dataset.name} 객실 평면도`;
+      document.getElementById("plan-dialog-title").textContent = `${b.dataset.name} 평면도`;
+      dlg.showModal();
+    });
+    document.getElementById("plan-close").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 
     document.getElementById("amenity").innerHTML = window.BLUNI_AMENITIES.map((a) =>
       `<div><h4>${a.t}</h4><p>${a.d}</p></div>`).join("");
