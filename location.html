@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오시는 길 | 호텔 블루니</title>
+  <meta name="description" content="호텔 블루니 오시는 길. 지하철 2호선 역삼역에서 도보 3분, 테헤란로 이면도로.">
+  <meta name="theme-color" content="#0C1631">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Gowun+Batang:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-top">
+      <img class="page-top__bg" src="images/exterior-night.jpg" alt="">
+      <div class="wrap">
+        <span class="crumb"><a href="index.html">홈</a> / 오시는 길</span>
+        <h1>오시는 길</h1>
+        <p>역삼역에서 내려 테헤란로를 등지고 골목으로 들어오시면, 가로등 사이로 아치형 정문이 보입니다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="address-block">
+          <div>
+            <address id="addr"></address>
+            <p>대표 전화 <span id="tel"></span>, 프론트 24시간</p>
+          </div>
+          <button class="btn btn--ghost" type="button" id="copy-addr">주소 복사</button>
+        </div>
+
+        <figure class="map-wrap" style="margin:0">
+          <svg viewBox="0 0 1000 520" role="img" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="map-title">호텔 블루니 주변 약도</title>
+            <desc id="map-desc">테헤란로를 따라 왼쪽부터 강남역, 역삼역, 선릉역이 있고, 호텔은 역삼역 북쪽 이면도로에 있습니다. 호텔 뒤편으로 먹자골목, 오른쪽 위로 선정릉이 있습니다.</desc>
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0V40" fill="none" stroke="rgba(169,178,204,.06)" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="1000" height="520" fill="url(#grid)"/>
+
+            <!-- 선정릉 숲 -->
+            <path d="M760 40 Q900 20 970 70 L980 210 Q880 240 780 200 Z" fill="rgba(110,160,120,.14)" stroke="rgba(140,190,150,.35)"/>
+            <text x="840" y="128" fill="#9FC2A6" font-size="18" font-family="Gowun Batang, serif">선정릉</text>
+
+            <!-- 블록들 -->
+            <g fill="rgba(255,255,255,.035)">
+              <rect x="40" y="60" width="160" height="200"/><rect x="230" y="60" width="200" height="200"/>
+              <rect x="600" y="60" width="140" height="200"/><rect x="40" y="345" width="260" height="140"/>
+              <rect x="330" y="345" width="300" height="140"/><rect x="660" y="345" width="300" height="140"/>
+            </g>
+
+            <!-- 이면도로 / 먹자골목 -->
+            <path d="M540 290 V40" stroke="#22376C" stroke-width="18"/>
+            <path d="M440 120 H720" stroke="#22376C" stroke-width="12"/>
+            <path d="M0 330 H1000" stroke="#22376C" stroke-width="10" opacity=".6"/>
+
+            <!-- 테헤란로 -->
+            <path d="M0 300 H1000" stroke="#2B4685" stroke-width="34"/>
+            <text x="20" y="282" fill="#A9B2CC" font-size="14">테헤란로</text>
+            <!-- 2호선 -->
+            <path d="M0 300 H1000" stroke="#4CAF6A" stroke-width="3" stroke-dasharray="12 8" opacity=".85"/>
+
+            <!-- 역 -->
+            <g font-size="15" fill="#E9ECF4" text-anchor="middle">
+              <circle cx="130" cy="300" r="11" fill="#0C1631" stroke="#4CAF6A" stroke-width="3"/><text x="130" y="356">강남역</text>
+              <circle cx="470" cy="300" r="13" fill="#0C1631" stroke="#4CAF6A" stroke-width="4"/><text x="470" y="362" font-weight="600">역삼역</text>
+              <circle cx="880" cy="300" r="11" fill="#0C1631" stroke="#4CAF6A" stroke-width="3"/><text x="880" y="356">선릉역</text>
+            </g>
+
+            <!-- 도보 동선 -->
+            <path d="M478 286 Q520 270 532 250 L532 214" fill="none" stroke="#DCC290" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+            <text x="404" y="252" fill="#DCC290" font-size="13">도보 3분</text>
+
+            <!-- 호텔 -->
+            <rect x="470" y="160" width="58" height="62" fill="#B8935A"/>
+            <rect x="476" y="166" width="46" height="50" fill="none" stroke="#0C1631" stroke-width="1"/>
+            <text x="499" y="198" fill="#0C1631" font-size="12" text-anchor="middle" font-family="Bodoni Moda, serif">B</text>
+            <text x="420" y="150" fill="#fff" font-size="18" font-family="Gowun Batang, serif" font-weight="700">호텔 블루니</text>
+
+            <!-- 먹자골목 가게 -->
+            <g font-size="13" fill="#E9ECF4">
+              <circle cx="470" cy="120" r="7" fill="#E8A35A"/><text x="430" y="100">역삼할매국밥</text>
+              <circle cx="640" cy="120" r="7" fill="#E8A35A"/><text x="612" y="100">달빛포차</text>
+              <circle cx="576" cy="200" r="7" fill="#C7A27A"/><text x="590" y="205">오늘의 원두</text>
+            </g>
+            <text x="620" y="150" fill="#A9B2CC" font-size="12">먹자골목</text>
+
+            <!-- 방위 -->
+            <g transform="translate(950 470)" fill="#A9B2CC" font-size="12" text-anchor="middle">
+              <path d="M0 -22 L6 -6 L0 -10 L-6 -6 Z" fill="#DCC290"/><text y="10">N</text>
+            </g>
+          </svg>
+          <figcaption class="map-legend">
+            <span><i style="background:#B8935A"></i>호텔 블루니</span>
+            <span><i style="background:#4CAF6A"></i>지하철 2호선</span>
+            <span><i style="background:#E8A35A"></i>먹자골목</span>
+            <span>실제 축척이 아닌 안내용 약도입니다</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="ways-title" style="padding-top:0">
+      <div class="wrap">
+        <h2 id="ways-title" class="sr-only">교통편</h2>
+        <div class="ways">
+          <div class="way">
+            <h3>지하철</h3>
+            <ul>
+              <li>2호선 역삼역에서 내려 테헤란로 북쪽 출구로 나오세요.</li>
+              <li>첫 번째 골목에서 왼쪽으로 꺾어 100m 걸으시면 정문입니다.</li>
+              <li>강남역, 선릉역에서는 한 정거장입니다.</li>
+            </ul>
+          </div>
+          <div class="way" id="car">
+            <h3>자동차</h3>
+            <ul>
+              <li>내비게이션에 ‘호텔 블루니’를 입력하세요.</li>
+              <li>정문 앞에 차를 세우시면 발레 서비스를 도와드립니다 (07:00 – 23:00).</li>
+              <li>직접 주차하실 때는 지하 2층으로 내려가세요. 투숙 중 무료입니다.</li>
+            </ul>
+          </div>
+          <div class="way">
+            <h3>공항에서</h3>
+            <ul>
+              <li>공항 리무진 버스를 타고 역삼역 정류장에서 내리세요. 약 70분 걸립니다.</li>
+              <li>도착 시간을 미리 알려 주시면 벨데스크가 정문에서 기다립니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-dark" aria-labelledby="near-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="near-title">호텔 주변</h2>
+          <p>평일 낮의 역삼은 오피스 거리지만, 호텔 뒤 골목은 밤이 늦도록 불이 켜져 있습니다.</p>
+        </div>
+        <ul class="nearby">
+          <li><strong>역삼할매국밥</strong><span>호텔 뒤편 먹자골목, 24시간 여는 국밥집</span></li>
+          <li><strong>달빛포차</strong><span>먹자골목 끝의 포장마차, 자정 넘어서까지</span></li>
+          <li><strong>오늘의 원두</strong><span>호텔 정문 맞은편 카페</span></li>
+          <li><strong>선릉 · 선정릉</strong><span>지하철 한 정거장, 조용한 숲길 산책</span></li>
+          <li><strong>강남역</strong><span>지하철 한 정거장, 늦게까지 붐비는 번화가</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.getElementById("addr").textContent = BLUNI.address;
+    document.getElementById("tel").textContent = BLUNI.phone;
+    document.getElementById("copy-addr").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(BLUNI.address);
+        BLUNI_TOAST("주소를 복사했습니다.");
+      } catch (e) {
+        BLUNI_TOAST("복사하지 못했습니다. 주소를 길게 눌러 직접 복사해 주세요.");
+      }
+    });
+  </script>
+</body>
+</html>

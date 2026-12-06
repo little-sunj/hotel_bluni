@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>객실 | 호텔 블루니</title>
+  <meta name="description" content="호텔 블루니의 디럭스, 프리미어, 주니어 스위트, 블루니 스위트 객실 안내.">
+  <meta name="theme-color" content="#0C1631">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Gowun+Batang:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-top">
+      <img class="page-top__bg" src="images/exterior-night.jpg" alt="">
+      <div class="wrap">
+        <span class="crumb"><a href="index.html">홈</a> / 객실</span>
+        <h1>객실</h1>
+        <p>4층부터 19층까지, 층이 높아질수록 방이 넓어집니다. 모든 객실 요금은 1박 기준이며 세금과 봉사료가 포함되어 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap" id="room-list"></div>
+    </section>
+
+    <section class="section is-navy" aria-labelledby="amen-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="amen-title">모든 객실에서</h2>
+          <p>객실 등급과 관계없이, 머무시는 동안 프론트나 벨데스크에 말씀만 하시면 됩니다.</p>
+        </div>
+        <div class="amenity" id="amenity"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    const W = window.BLUNI_WON;
+    document.getElementById("room-list").innerHTML = window.BLUNI_ROOMS.map((r) => `
+      <article class="room" id="${r.id}" aria-labelledby="t-${r.id}">
+        <div class="plan">${r.image ? `<img src="${r.image}" alt="${r.name} 객실">` : window.BLUNI_PLAN(r.plan)}</div>
+        <div>
+          <h2 id="t-${r.id}">${r.name}</h2>
+          <span class="room__en">${r.en}</span>
+          <p class="room__desc">${r.desc}</p>
+          <dl class="spec">
+            <div><dt>층</dt><dd>${r.floors}</dd></div>
+            <div><dt>면적</dt><dd>${r.size}㎡</dd></div>
+            <div><dt>침대</dt><dd>${r.bed}</dd></div>
+            <div><dt>전망</dt><dd>${r.view}</dd></div>
+            <div><dt>최대 인원</dt><dd>${r.max}명</dd></div>
+            <div><dt>체크인 · 아웃</dt><dd>${BLUNI.checkIn} · ${BLUNI.checkOut}</dd></div>
+          </dl>
+          <div class="room__foot">
+            <a class="btn" href="reservation.html?room=${r.id}">${r.name} 예약하기</a>
+            <span class="room__price">1박 <span class="num">${W(r.price)}</span>원부터</span>
+          </div>
+        </div>
+      </article>`).join("");
+
+    document.getElementById("amenity").innerHTML = window.BLUNI_AMENITIES.map((a) =>
+      `<div><h4>${a.t}</h4><p>${a.d}</p></div>`).join("");
+  </script>
+</body>
+</html>

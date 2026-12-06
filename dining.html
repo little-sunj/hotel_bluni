@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>다이닝 | 호텔 블루니</title>
+  <meta name="description" content="호텔 블루니의 레스토랑과 바: 더 코발트, 청연, 로비 라운지, 블루 아워.">
+  <meta name="theme-color" content="#0C1631">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Gowun+Batang:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-top">
+      <img class="page-top__bg" src="images/lobby.jpg" alt="">
+      <div class="wrap">
+        <span class="crumb"><a href="index.html">홈</a> / 다이닝</span>
+        <h1>다이닝</h1>
+        <p>2층의 두 레스토랑, 1층 로비 라운지, 20층의 바. 투숙하지 않으셔도 이용하실 수 있으며, 예약은 대표 전화로 받습니다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap" id="venues"></div>
+    </section>
+
+    <section class="section--tight is-dark">
+      <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+        <p class="lede" style="margin:0">투숙 고객님은 객실에서 내선 2번으로 룸서비스를 주문하실 수 있습니다. 밤 11시부터 아침 6시까지는 야식 메뉴만 준비됩니다.</p>
+        <a class="btn btn--ghost" href="reservation.html">객실 예약하기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.getElementById("venues").innerHTML = window.BLUNI_DINING.map((v) => `
+      <article class="venue" id="${v.id}" aria-labelledby="v-${v.id}">
+        <div class="venue__head">
+          <div class="venue__floor">${v.floor}<small>F</small></div>
+          <span class="venue__kind">${v.kind}</span>
+        </div>
+        <div>
+          <h2 id="v-${v.id}">${v.name}</h2>
+          <span class="venue__en">${v.en}</span>
+          <p class="venue__desc">${v.desc}</p>
+          <dl class="hours">${v.hours.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+        </div>
+        <div class="menu-card">
+          <h3>추천 메뉴</h3>
+          <ul>${v.menu.map((m) => `
+            <li><div class="item"><span>${m.item}</span><span class="num">${m.price}</span></div>
+            <div class="what">${m.what}</div></li>`).join("")}
+          </ul>
+        </div>
+      </article>`).join("");
+  </script>
+</body>
+</html>
