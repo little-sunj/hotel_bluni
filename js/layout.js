@@ -50,8 +50,9 @@
     }
   }
 
+  function renderFooter() {
   const footer = document.getElementById("site-footer");
-  if (footer) {
+  if (footer && !footer.innerHTML.trim()) {
     footer.className = "site-footer";
     footer.innerHTML = `
       <div class="wrap">
@@ -95,6 +96,9 @@
         </div>
       </div>`;
   }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderFooter);
+  else renderFooter();
 
   /* 화면 하단 짧은 알림 */
   window.BLUNI_TOAST = function (msg) {

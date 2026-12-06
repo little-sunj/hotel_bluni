@@ -977,3 +977,24 @@ body.has-hero .site-header.is-scrolled {
   .hero__copy p { font-size: var(--fs-md); }
   .facts > div { grid-template-columns: 6.5em 1fr; }
 }
+
+/* =========================================================
+   페이지 전환 — 페이지를 옮길 때 깜빡임 대신 부드럽게 이어지도록
+   (크롬·엣지·사파리 최신 버전에서 작동, 그 외 브라우저는 기존처럼 이동)
+   ========================================================= */
+html { background: var(--midnight); }   /* 로딩 순간 하얀 화면 대신 네이비 */
+
+@view-transition { navigation: auto; }
+
+.site-header { view-transition-name: site-header; }   /* 헤더는 그대로 두고 */
+.page-top h1 { view-transition-name: page-title; }    /* 페이지 제목만 바뀌는 느낌 */
+
+::view-transition-old(root) { animation: vt-out .22s var(--ease) both; }
+::view-transition-new(root) { animation: vt-in .38s var(--ease) both; }
+::view-transition-group(page-title) { animation-duration: .38s; animation-timing-function: var(--ease); }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
