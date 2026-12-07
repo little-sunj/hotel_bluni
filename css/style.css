@@ -1369,3 +1369,14 @@ html.is-haunted body { filter: invert(1) grayscale(1) contrast(1.8); }
   box-shadow: none;
 }
 .lift__legend { color: #8C7B58; }
+
+/* 다이닝 라이브 스테이션 */
+.stations { margin-top: 28px; }
+.stations h3 { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; color: var(--brass-dk); margin-bottom: 10px; }
+.stations ul { list-style: none; margin: 0; padding: 0; }
+.stations li { padding: 12px 0 12px 16px; border-left: 2px solid var(--brass); background: var(--white); margin-bottom: 8px; padding-right: 16px; }
+.stations strong { display: block; font-family: var(--font-serif); font-size: var(--fs-md); }
+.stations span { font-size: var(--fs-sm); color: var(--slate); }
+
+/* 다이닝 상단 배경: 저녁 레스토랑 사진이 조금 더 보이도록 */
+.page-top__bg--bright { opacity: .45; object-position: 50% 60%; }

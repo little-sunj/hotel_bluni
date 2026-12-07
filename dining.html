@@ -23,7 +23,7 @@
 
   <main id="main">
     <section class="page-top">
-      <img class="page-top__bg" src="images/lobby.jpg" alt="">
+      <img class="page-top__bg page-top__bg--bright" src="images/dining-evening.jpg" alt="">
       <div class="wrap">
         <span class="crumb"><a href="index.html">홈</a> / 다이닝</span>
         <h1>다이닝</h1>
@@ -58,9 +58,14 @@
           <span class="venue__en">${v.en}</span>
           <p class="venue__desc">${v.desc}</p>
           <dl class="hours">${v.hours.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+          ${v.stations ? `
+          <div class="stations">
+            <h3>라이브 스테이션</h3>
+            <ul>${v.stations.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join("")}</ul>
+          </div>` : ""}
         </div>
         <div class="menu-card">
-          <h3>추천 메뉴</h3>
+          <h3>${v.menuTitle || "추천 메뉴"}</h3>
           <ul>${v.menu.map((m) => `
             <li><div class="item"><span>${m.item}</span><span class="num">${m.price}</span></div>
             <div class="what">${m.what}</div></li>`).join("")}
