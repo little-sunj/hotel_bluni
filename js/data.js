@@ -91,10 +91,12 @@ window.BLUNI_AMENITIES = [
   { t: "미니바", d: "생수와 차는 무료이며, 매일 오후 새로 채워 둡니다." }
 ];
 
-/* ---------- 다이닝 ---------- */
+/* ---------- 다이닝 ----------
+   image: 레스토랑 사진 경로 (비워 두면 사진 없이 글만 나옵니다) */
 window.BLUNI_DINING = [
   {
     id: "cobalt",
+    image: "images/dining-cobalt.jpg",
     floor: "2",
     name: "더 코발트",
     en: "The Cobalt",
@@ -111,6 +113,7 @@ window.BLUNI_DINING = [
   },
   {
     id: "cheongyeon",
+    image: "images/dining-cheongyeon.jpg",
     floor: "2",
     name: "청연",
     en: "Cheongyeon",
@@ -127,6 +130,7 @@ window.BLUNI_DINING = [
   },
   {
     id: "lounge",
+    image: "images/dining-lounge.jpg",
     floor: "1",
     name: "로비 라운지",
     en: "Lobby Lounge",
@@ -142,6 +146,7 @@ window.BLUNI_DINING = [
   },
   {
     id: "bluehour",
+    image: "images/dining-bluehour.jpg",
     floor: "20",
     name: "블루 아워",
     en: "Blue Hour",
@@ -167,7 +172,7 @@ window.BLUNI_STAFF = [
     role: "벨데스크 벨보이",
     dept: "객실부",
     shift: "이브닝",
-    photo: "images/staff-moon-jungwoo.jpg",
+    photo: "images/staff-jungwoo.jpg",
     line: "층마다 가장 빠른 길과, 단골 고객님이 좋아하는 창가 쪽을 알고 있습니다."
   },
   { name: "", role: "프론트 데스크", dept: "객실부", shift: "", photo: "", line: "" },

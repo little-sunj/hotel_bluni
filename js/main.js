@@ -2,21 +2,20 @@
 (function () {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pad = (n) => String(n).padStart(2, "0");
-  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
   /* ---------- 예약 바 ---------- */
   const form = document.getElementById("booking");
   if (form) {
+    const D = window.BLUNI_DATE;
     const inEl = form.querySelector("#b-in");
     const outEl = form.querySelector("#b-out");
-    const today = new Date();
-    const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
-    inEl.min = iso(today); inEl.value = iso(today);
-    outEl.min = iso(tomorrow); outEl.value = iso(tomorrow);
-    inEl.addEventListener("change", () => {
-      const d = new Date(inEl.value); d.setDate(d.getDate() + 1);
-      outEl.min = iso(d);
-      if (outEl.value <= inEl.value) outEl.value = iso(d);
+    const today = D.iso(new Date());
+    inEl.value = today;
+    outEl.value = D.addDays(today, 1);
+    window.BLUNI_DATEPICKER({
+      inInput: inEl, outInput: outEl,
+      inBtn: form.querySelector("#b-in-btn"), outBtn: form.querySelector("#b-out-btn"),
+      anchor: form
     });
     form.addEventListener("submit", (e) => {
       e.preventDefault();

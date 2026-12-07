@@ -48,6 +48,7 @@
   <script>
     document.getElementById("venues").innerHTML = window.BLUNI_DINING.map((v) => `
       <article class="venue" id="${v.id}" aria-labelledby="v-${v.id}">
+        ${v.image ? `<figure class="venue__photo"><img src="${v.image}" alt="${v.name} 내부" loading="lazy"></figure>` : ""}
         <div class="venue__head">
           <div class="venue__floor">${v.floor}<small>F</small></div>
           <span class="venue__kind">${v.kind}</span>

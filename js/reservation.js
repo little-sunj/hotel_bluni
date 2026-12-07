@@ -5,8 +5,6 @@
   const BREAKFAST = 52000;
   const LATE = 50000;
   const $ = (s) => document.querySelector(s);
-  const pad = (n) => String(n).padStart(2, "0");
-  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const params = new URLSearchParams(location.search);
 
   const el = {
@@ -18,33 +16,27 @@
   };
 
   /* ---------- 초기값 ---------- */
-  const today = new Date();
-  const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
-  el.in.min = iso(today);
-  el.in.value = params.get("in") || iso(today);
-  el.out.value = params.get("out") || iso(tomorrow);
+  const D = window.BLUNI_DATE;
+  const today = D.iso(new Date());
+  let inV = params.get("in"), outV = params.get("out");
+  if (!D.parse(inV) || inV < today) inV = today;
+  if (!D.parse(outV) || outV <= inV) outV = D.addDays(inV, 1);
+  el.in.value = inV;
+  el.out.value = outV;
   if (params.get("adults")) el.adults.value = params.get("adults");
   if (params.get("kids")) el.kids.value = params.get("kids");
   let chosen = params.get("room") || "";
 
-  const nights = () => {
-    const a = new Date(el.in.value), b = new Date(el.out.value);
-    const n = Math.round((b - a) / 86400000);
-    return isNaN(n) ? 0 : n;
-  };
+  const nights = () => (D.parse(el.in.value) && D.parse(el.out.value) ? D.diff(el.in.value, el.out.value) : 0);
   const guests = () => Number(el.adults.value) + Number(el.kids.value);
-  const fmtDate = (v) => {
-    if (!v) return "-";
-    const d = new Date(v);
-    return `${d.getMonth() + 1}월 ${d.getDate()}일 (${"일월화수목금토"[d.getDay()]})`;
-  };
+  const fmtDate = (v) => (D.parse(v) ? D.fmt(v) : "-");
 
-  el.in.addEventListener("change", () => {
-    const d = new Date(el.in.value); d.setDate(d.getDate() + 1);
-    el.out.min = iso(d);
-    if (el.out.value <= el.in.value) el.out.value = iso(d);
-    update();
+  window.BLUNI_DATEPICKER({
+    inInput: el.in, outInput: el.out,
+    inBtn: $("#r-in-btn"), outBtn: $("#r-out-btn"),
+    anchor: $("#r-in-btn").closest(".fields")
   });
+  el.in.addEventListener("change", update);
 
   /* ---------- 객실 목록 ---------- */
   function renderRooms() {
@@ -142,7 +134,7 @@
         setErr("email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.email.value.trim())),
         setErr("agree", !el.agree.checked)
       ];
-      const first = document.querySelector(".field.has-error input, .field.has-error select");
+      const first = document.querySelector(".field.has-error input:not([type=hidden]), .field.has-error select, .field.has-error .date-trigger");
       if (first) first.focus();
       return !errs.some(Boolean);
     }

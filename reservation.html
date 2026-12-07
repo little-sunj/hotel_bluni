@@ -48,13 +48,15 @@
               <p>체크인은 오후 3시, 체크아웃은 오전 11시입니다.</p>
               <div class="fields">
                 <div class="field" data-f="in">
-                  <label for="r-in">체크인</label>
-                  <input id="r-in" type="date" required>
+                  <label for="r-in-btn">체크인</label>
+                  <button type="button" class="date-trigger" id="r-in-btn"></button>
+                  <input type="hidden" id="r-in">
                   <span class="err">체크인 날짜를 골라 주세요.</span>
                 </div>
                 <div class="field" data-f="out">
-                  <label for="r-out">체크아웃</label>
-                  <input id="r-out" type="date" required>
+                  <label for="r-out-btn">체크아웃</label>
+                  <button type="button" class="date-trigger" id="r-out-btn"></button>
+                  <input type="hidden" id="r-out">
                   <span class="err">체크아웃은 체크인 다음 날부터 고를 수 있습니다.</span>
                 </div>
                 <div class="field">
@@ -167,6 +169,8 @@
   </main>
 
   <footer id="site-footer"></footer>
+  <script src="js/datepicker.js"></script>
+  <script src="js/select.js"></script>
   <script src="js/reservation.js"></script>
 </body>
 </html>

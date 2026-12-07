@@ -42,73 +42,13 @@
         </div>
 
         <figure class="map-wrap" style="margin:0">
-          <svg viewBox="0 0 1000 520" role="img" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
-            <title id="map-title">호텔 블루니 주변 약도</title>
-            <desc id="map-desc">테헤란로를 따라 왼쪽부터 강남역, 역삼역, 선릉역이 있고, 호텔은 역삼역 북쪽 이면도로에 있습니다. 호텔 뒤편으로 먹자골목, 오른쪽 위로 선정릉이 있습니다.</desc>
-            <defs>
-              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M40 0H0V40" fill="none" stroke="rgba(169,178,204,.06)" stroke-width="1"/>
-              </pattern>
-            </defs>
-            <rect width="1000" height="520" fill="url(#grid)"/>
-
-            <!-- 선정릉 숲 -->
-            <path d="M760 40 Q900 20 970 70 L980 210 Q880 240 780 200 Z" fill="rgba(110,160,120,.14)" stroke="rgba(140,190,150,.35)"/>
-            <text x="840" y="128" fill="#9FC2A6" font-size="18" font-family="Gowun Batang, serif">선정릉</text>
-
-            <!-- 블록들 -->
-            <g fill="rgba(255,255,255,.035)">
-              <rect x="40" y="60" width="160" height="200"/><rect x="230" y="60" width="200" height="200"/>
-              <rect x="600" y="60" width="140" height="200"/><rect x="40" y="345" width="260" height="140"/>
-              <rect x="330" y="345" width="300" height="140"/><rect x="660" y="345" width="300" height="140"/>
-            </g>
-
-            <!-- 이면도로 / 먹자골목 -->
-            <path d="M540 290 V40" stroke="#22376C" stroke-width="18"/>
-            <path d="M440 120 H720" stroke="#22376C" stroke-width="12"/>
-            <path d="M0 330 H1000" stroke="#22376C" stroke-width="10" opacity=".6"/>
-
-            <!-- 테헤란로 -->
-            <path d="M0 300 H1000" stroke="#2B4685" stroke-width="34"/>
-            <text x="20" y="282" fill="#A9B2CC" font-size="14">테헤란로</text>
-            <!-- 2호선 -->
-            <path d="M0 300 H1000" stroke="#4CAF6A" stroke-width="3" stroke-dasharray="12 8" opacity=".85"/>
-
-            <!-- 역 -->
-            <g font-size="15" fill="#E9ECF4" text-anchor="middle">
-              <circle cx="130" cy="300" r="11" fill="#0C1631" stroke="#4CAF6A" stroke-width="3"/><text x="130" y="356">강남역</text>
-              <circle cx="470" cy="300" r="13" fill="#0C1631" stroke="#4CAF6A" stroke-width="4"/><text x="470" y="362" font-weight="600">역삼역</text>
-              <circle cx="880" cy="300" r="11" fill="#0C1631" stroke="#4CAF6A" stroke-width="3"/><text x="880" y="356">선릉역</text>
-            </g>
-
-            <!-- 도보 동선 -->
-            <path d="M478 286 Q520 270 532 250 L532 214" fill="none" stroke="#DCC290" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
-            <text x="404" y="252" fill="#DCC290" font-size="13">도보 3분</text>
-
-            <!-- 호텔 -->
-            <rect x="470" y="160" width="58" height="62" fill="#B8935A"/>
-            <rect x="476" y="166" width="46" height="50" fill="none" stroke="#0C1631" stroke-width="1"/>
-            <text x="499" y="198" fill="#0C1631" font-size="12" text-anchor="middle" font-family="Bodoni Moda, serif">B</text>
-            <text x="420" y="150" fill="#fff" font-size="18" font-family="Gowun Batang, serif" font-weight="700">호텔 블루니</text>
-
-            <!-- 먹자골목 가게 -->
-            <g font-size="13" fill="#E9ECF4">
-              <circle cx="470" cy="120" r="7" fill="#E8A35A"/><text x="430" y="100">역삼할매국밥</text>
-              <circle cx="640" cy="120" r="7" fill="#E8A35A"/><text x="612" y="100">달빛포차</text>
-              <circle cx="576" cy="200" r="7" fill="#C7A27A"/><text x="590" y="205">오늘의 원두</text>
-            </g>
-            <text x="620" y="150" fill="#A9B2CC" font-size="12">먹자골목</text>
-
-            <!-- 방위 -->
-            <g transform="translate(950 470)" fill="#A9B2CC" font-size="12" text-anchor="middle">
-              <path d="M0 -22 L6 -6 L0 -10 L-6 -6 Z" fill="#DCC290"/><text y="10">N</text>
-            </g>
-          </svg>
+          <div class="map-scroll" tabindex="0" aria-label="약도, 옆으로 밀어서 볼 수 있습니다">
+            <img class="map-img" src="images/map.jpg" width="1774" height="887"
+              alt="호텔 블루니 주변 약도. 아래쪽 테헤란로를 따라 왼쪽부터 강남역, 역삼역, 선릉역이 있고, 역삼역에서 북쪽 골목으로 도보 3분 거리에 호텔 블루니가 있습니다. 골목 중간 맞은편에 카페 오늘의 원두, 호텔 뒤편에 역삼할매국밥과 달빛포차, 오른쪽 위에 선정릉 숲이 있습니다.">
+          </div>
           <figcaption class="map-legend">
-            <span><i style="background:#B8935A"></i>호텔 블루니</span>
-            <span><i style="background:#4CAF6A"></i>지하철 2호선</span>
-            <span><i style="background:#E8A35A"></i>먹자골목</span>
             <span>실제 축척이 아닌 안내용 약도입니다</span>
+            <span class="map-hint">옆으로 밀어서 보세요</span>
           </figcaption>
         </figure>
       </div>
@@ -164,6 +104,12 @@
 
   <footer id="site-footer"></footer>
   <script>
+    // 모바일에서 약도가 호텔 쪽(가운데)부터 보이도록
+    const ms = document.querySelector(".map-scroll");
+    const centerMap = () => { ms.scrollLeft = (ms.scrollWidth - ms.clientWidth) / 2; };
+    const mi = ms.querySelector("img");
+    if (mi.complete) centerMap(); else mi.addEventListener("load", centerMap);
+
     document.getElementById("addr").textContent = BLUNI.address;
     document.getElementById("tel").textContent = BLUNI.phone;
     document.getElementById("copy-addr").addEventListener("click", async () => {

@@ -1043,3 +1043,220 @@ html { background: var(--midnight); }   /* 로딩 순간 하얀 화면 대신 �
 .plan-dialog__close { background: none; border: 1px solid var(--rule-light); padding: 8px 16px; cursor: pointer; font-size: var(--fs-sm); border-radius: 2px; }
 .plan-dialog__close:hover { border-color: var(--brass-dk); color: var(--brass-dk); }
 .plan-dialog img { width: 100%; max-height: calc(92vh - 72px); object-fit: contain; }
+
+/* 다이닝 사진 */
+.venue__photo {
+  grid-column: 1 / -1;
+  margin: 0 0 clamp(8px, 2vw, 16px);
+  overflow: hidden;
+  border-bottom: 2px solid var(--brass);
+}
+.venue__photo img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 55%; }
+@media (max-width: 700px) { .venue__photo img { aspect-ratio: 4 / 3; } }
+
+/* 약도 이미지 */
+.map-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.map-img { width: 100%; height: auto; display: block; }
+.map-hint { display: none; color: var(--brass-lt); }
+@media (max-width: 760px) {
+  .map-img { width: 760px; max-width: none; }
+  .map-hint { display: inline; }
+}
+
+/* =========================================================
+   날짜 선택 — 입력 버튼
+   ========================================================= */
+.date-trigger {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%;
+  background: none; border: 0; padding: 4px 0;
+  color: inherit; font-size: var(--fs-md); text-align: left;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.date-trigger__date { white-space: nowrap; }
+.date-trigger__nights {
+  font-size: var(--fs-xs); font-weight: 600;
+  color: var(--brass-lt);
+  border: 1px solid currentColor; border-radius: 999px;
+  padding: 1px 8px; line-height: 1.5;
+}
+.date-trigger__icon { width: 18px; height: 18px; margin-left: auto; flex: none; color: var(--brass-lt); }
+.booking .date-trigger { color: #fff; }
+.booking__field:has(.date-trigger.is-picking) { background: rgba(184, 147, 90, .14); box-shadow: inset 0 -2px 0 var(--brass); }
+
+.field .date-trigger {
+  min-height: 50px; padding: 12px 14px;
+  background: var(--white);
+  border: 1px solid #C9CEDB; border-radius: 2px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field .date-trigger__nights, .field .date-trigger__icon { color: var(--brass-dk); }
+.field .date-trigger:hover { border-color: #9AA4BF; }
+.field .date-trigger.is-picking { border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(43,74,156,.15); }
+.field.has-error .date-trigger { border-color: #B3261E; }
+
+/* =========================================================
+   날짜 선택 — 달력
+   ========================================================= */
+.dp {
+  position: absolute; z-index: 150;
+  width: max-content;
+  background: var(--white); color: var(--ink);
+  border-top: 2px solid var(--brass);
+  box-shadow: 0 0 0 1px rgba(12,22,49,.08), 0 32px 64px -24px rgba(12,22,49,.6);
+  padding: 20px 24px 18px;
+}
+.dp[hidden], .dp-backdrop[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .dp:not([hidden]) { animation: dp-in .22s var(--ease) both; }
+  .dp--above:not([hidden]) { animation-name: dp-in-up; }
+  .dp--sheet:not([hidden]) { animation: dp-sheet .28s var(--ease) both; }
+}
+@keyframes dp-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes dp-in-up { from { opacity: 0; transform: translateY(6px); } }
+@keyframes dp-sheet { from { transform: translateY(100%); } }
+
+.dp__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
+.dp__status { margin: 0; font-size: var(--fs-sm); color: var(--slate); }
+.dp__nav { display: flex; gap: 6px; }
+.dp__arrow {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: none; border: 1px solid var(--rule-light); color: var(--navy);
+  cursor: pointer; transition: border-color .2s, color .2s;
+}
+.dp__arrow svg { width: 18px; height: 18px; }
+.dp__arrow:hover:not(:disabled) { border-color: var(--brass-dk); color: var(--brass-dk); }
+.dp__arrow:disabled { opacity: .3; cursor: default; }
+
+.dp__months { display: flex; gap: 36px; }
+.dp__title { font-family: var(--font-serif); font-size: var(--fs-lg); text-align: center; margin: 0 0 12px; }
+.dp__week, .dp__grid { display: grid; grid-template-columns: repeat(7, 44px); }
+.dp__week span { text-align: center; font-size: var(--fs-xs); color: var(--slate); padding-bottom: 8px; }
+.dp__week .is-sun, .dp__day.is-sun { color: #B5534B; }
+.dp__week .is-sat, .dp__day.is-sat { color: var(--cobalt); }
+
+.dp__day {
+  position: relative; height: 42px; padding: 0;
+  background: none; border: 0; cursor: pointer;
+  font-size: var(--fs-sm); color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.dp__day span {
+  position: relative; z-index: 1;
+  display: grid; place-items: center;
+  width: 38px; height: 38px; margin: 0 auto; border-radius: 50%;
+  transition: background .15s, color .15s;
+}
+.dp__day:hover:not(:disabled) span { background: rgba(184, 147, 90, .2); }
+.dp__day:focus-visible { outline: none; }
+.dp__day:focus-visible span { outline: 2px solid var(--brass); outline-offset: 1px; }
+.dp__day:disabled { color: #C5CAD6; cursor: default; }
+.dp__day.is-today span::after {
+  content: ""; position: absolute; bottom: 4px; left: 50%;
+  width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
+  background: var(--brass);
+}
+
+/* 선택한 기간 띠 (확정 band / 미리보기 pv) */
+.dp__day.band::before, .dp__day.pv::before {
+  content: ""; position: absolute; top: 2px; bottom: 2px; left: 0; right: 0;
+  background: rgba(184, 147, 90, .17);
+}
+.dp__day.pv::before { background: rgba(184, 147, 90, .1); }
+.dp__day.band-start::before, .dp__day.pv-start::before { left: 50%; }
+.dp__day.band-end::before, .dp__day.pv-end::before { right: 50%; }
+.dp__day.pv-end span { box-shadow: inset 0 0 0 1px var(--brass-dk); }
+
+.dp__day.is-start span, .dp__day.is-end span,
+.dp__day.is-start:hover span, .dp__day.is-end:hover span {
+  background: var(--navy); color: var(--brass-lt); font-weight: 600;
+}
+.dp__day.is-start.is-today span::after, .dp__day.is-end.is-today span::after { background: var(--brass-lt); }
+
+.dp__foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule-light);
+}
+.dp__summary { margin: 0; font-size: var(--fs-sm); color: var(--ink); }
+.dp__summary strong { color: var(--brass-dk); margin-left: 6px; }
+.dp__actions { display: flex; align-items: center; gap: 16px; }
+.dp__reset { background: none; border: 0; padding: 4px 0; cursor: pointer; font-size: var(--fs-sm); color: var(--slate); text-decoration: underline; text-underline-offset: 3px; }
+.dp__reset:hover { color: var(--ink); }
+.dp__done { min-height: 40px; padding: 0 24px; }
+
+/* 모바일: 아래에서 올라오는 달력 */
+.dp-backdrop { position: fixed; inset: 0; z-index: 149; background: rgba(12, 22, 49, .6); }
+.dp.dp--sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; top: auto;
+  width: auto; max-height: 88vh; overflow-y: auto;
+  padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.dp--sheet .dp__week, .dp--sheet .dp__grid { grid-template-columns: repeat(7, 1fr); }
+.dp--sheet .dp__months { display: block; }
+.dp--sheet .dp__day { height: 46px; }
+.dp--sheet .dp__day span { width: 40px; height: 40px; }
+.dp--sheet .dp__foot { flex-direction: column; align-items: stretch; }
+.dp--sheet .dp__actions { justify-content: space-between; }
+.dp--sheet .dp__done { flex: 1; max-width: 200px; }
+
+/* =========================================================
+   드롭다운 (성인 · 어린이 · 도착 시간)
+   ========================================================= */
+.sel {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%;
+  background: none; border: 0; padding: 4px 0;
+  color: inherit; font-size: var(--fs-md); text-align: left;
+  cursor: pointer;
+}
+.sel__val { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sel__chev { width: 18px; height: 18px; flex: none; color: var(--brass-lt); transition: transform .2s var(--ease); }
+.sel.is-open .sel__chev { transform: rotate(180deg); }
+.booking .sel { color: #fff; }
+.booking__field:has(.sel.is-open) { background: rgba(184, 147, 90, .14); box-shadow: inset 0 -2px 0 var(--brass); }
+
+.field .sel {
+  min-height: 50px; padding: 12px 14px;
+  background: var(--white);
+  border: 1px solid #C9CEDB; border-radius: 2px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field .sel__chev { color: var(--brass-dk); }
+.field .sel:hover { border-color: #9AA4BF; }
+.field .sel.is-open { border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(43,74,156,.15); }
+
+.sel-list {
+  position: absolute; z-index: 150;
+  margin: 0; padding: 6px 0; list-style: none;
+  background: var(--white); color: var(--ink);
+  border-top: 2px solid var(--brass);
+  box-shadow: 0 0 0 1px rgba(12,22,49,.08), 0 24px 48px -20px rgba(12,22,49,.6);
+  max-height: 300px; overflow-y: auto;
+  outline: none;
+}
+.sel-list[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .sel-list:not([hidden]) { animation: dp-in .18s var(--ease) both; }
+  .sel-list--above:not([hidden]) { animation-name: dp-in-up; }
+}
+.sel-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  padding: 12px 18px;
+  font-size: var(--fs-sm); cursor: pointer;
+  white-space: nowrap;
+}
+.sel-opt svg { width: 16px; height: 16px; flex: none; color: var(--brass-dk); visibility: hidden; }
+.sel-opt[aria-selected="true"] { font-weight: 600; color: var(--navy); }
+.sel-opt[aria-selected="true"] svg { visibility: visible; }
+.sel-opt.is-active { background: rgba(184, 147, 90, .14); }
+.sel-list:focus-visible .sel-opt.is-active { box-shadow: inset 3px 0 0 var(--brass); }
+@media (max-width: 480px) {
+  .booking__field { padding: 12px 14px; }
+  .booking .date-trigger { gap: 6px; }
+  .booking .date-trigger__icon { display: none; }
+}
+
+/* 직원 카드 사진: 얼굴이 가운데 오도록 */
+.staff-card__photo img { object-position: 62% 30%; }
