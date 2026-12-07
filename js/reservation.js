@@ -38,6 +38,62 @@
   });
   el.in.addEventListener("change", update);
 
+  /* ---------- 1313 괴담 (메인 엘리베이터에서 1313을 본 사람에게만) ---------- */
+  const haunted = window.BLUNI_HAUNT && window.BLUNI_HAUNT.seen();
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let ghostActive = false, ghostGone = false;
+  let plusOne = false, plusOneDone = false;
+
+  function hauntFlash(done) {
+    if (reduceMotion) { setTimeout(done, 900); return; }
+    const veil = document.createElement("div");
+    veil.className = "haunt-veil";
+    document.documentElement.appendChild(veil);
+    document.documentElement.classList.add("is-haunted");
+    setTimeout(() => {
+      document.documentElement.classList.remove("is-haunted");
+      veil.remove();
+      done();
+    }, 1200);
+  }
+
+  function chooseGhost() {
+    ghostActive = true;
+    chosen = "";
+    update();
+    hauntFlash(() => {
+      ghostActive = false;
+      ghostGone = true;
+      update();
+      renderRooms();
+      window.BLUNI_TOAST("해당 객실은 존재하지 않습니다.");
+    });
+  }
+
+  // 도착 시간 목록에 처음 한 번만 끼어 있는 13:13
+  if (haunted) {
+    const opt = new Option("13:13", "13:13");
+    el.arrive.add(opt, 1);
+    let opens = 0;
+    const onOpen = (e) => {
+      const btn = e.target.closest && e.target.closest("#g-arrive-btn");
+      if (!btn || btn.getAttribute("aria-expanded") === "true") return;
+      if (e.type === "keydown" && !["ArrowDown", "ArrowUp"].includes(e.key)) return;
+      opens += 1;
+      if (opens >= 2 && opt.parentNode) opt.remove();
+    };
+    document.addEventListener("click", onOpen, true);
+    document.addEventListener("keydown", onOpen, true);
+    el.arrive.addEventListener("change", () => {
+      if (el.arrive.value !== "13:13") return;
+      setTimeout(() => {
+        opt.remove();
+        el.arrive.selectedIndex = 0;
+        el.arrive.dispatchEvent(new Event("change", { bubbles: true }));
+      }, 900);
+    });
+  }
+
   /* ---------- 객실 목록 ---------- */
   function renderRooms() {
     const n = Math.max(nights(), 1);
@@ -56,10 +112,21 @@
         </div>
         <div class="price"><span class="num">${W(r.price * n)}</span>${n}박 기준</div>
       </label>`;
-    }).join("");
+    }).join("") + (haunted && !ghostGone ? `
+      <label class="room-option is-ghost">
+        <input type="radio" name="room" value="1313" ${ghostActive ? "checked" : ""}>
+        <div class="plan ghost-plan" aria-hidden="true"></div>
+        <div>
+          <h3>1313호</h3>
+          <p>13층</p>
+        </div>
+        <div class="price"><span class="num">—</span>&nbsp;</div>
+      </label>` : "");
   }
   el.pick.addEventListener("change", (e) => {
-    if (e.target.name === "room") { chosen = e.target.value; $("#room-err").hidden = true; update(); }
+    if (e.target.name !== "room") return;
+    if (e.target.value === "1313") { chooseGhost(); return; }
+    chosen = e.target.value; $("#room-err").hidden = true; update();
   });
   [el.adults, el.kids, el.out].forEach((x) => x.addEventListener("change", update));
   [el.breakfast, el.late].forEach((x) => x.addEventListener("change", update));
@@ -80,10 +147,11 @@
       ["체크인", fmtDate(el.in.value)],
       ["체크아웃", fmtDate(el.out.value)],
       ["숙박", t.n > 0 ? `${t.n}박` : "-"],
-      ["인원", `성인 ${el.adults.value}명${Number(el.kids.value) ? `, 어린이 ${el.kids.value}명` : ""}`],
-      ["객실", t.room ? `${t.room.name}` : "선택 전"]
+      ["인원", `성인 ${el.adults.value}명${Number(el.kids.value) ? `, 어린이 ${el.kids.value}명` : ""}${plusOne ? ` <span class="ghost-text">+1</span>` : ""}`],
+      ["객실", ghostActive ? `<span class="ghost-text">1313호</span>` : t.room ? `${t.room.name}` : "선택 전"]
     ];
-    if (t.room) rows.push(["객실 요금", `${W(t.roomCost)}원`]);
+    if (ghostActive) rows.push(["객실 요금", `<span class="ghost-text">—</span>`]);
+    else if (t.room) rows.push(["객실 요금", `${W(t.roomCost)}원`]);
     if (t.bf) rows.push(["조식", `${W(t.bf)}원`]);
     if (t.late) rows.push(["레이트 체크아웃", `${W(t.late)}원`]);
     el.sum.innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
@@ -102,7 +170,14 @@
       li.classList.toggle("is-done", s < step);
       if (s === step) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
     });
-    if (step === 2) renderRooms();
+    if (step === 2) {
+      renderRooms();
+      if (haunted && !plusOneDone) {
+        plusOneDone = true;
+        setTimeout(() => { plusOne = true; update(); }, 900);
+        setTimeout(() => { plusOne = false; update(); }, 2300);
+      }
+    }
     if (init) return;
     const h = document.querySelector(`[data-panel="${step}"] h2`);
     window.scrollTo({ top: document.querySelector(".reserve").offsetTop - 100, behavior: "smooth" });
@@ -154,6 +229,7 @@
     const t = totals();
     let num;
     do { num = String(Math.floor(1000 + Math.random() * 9000)); } while (num === "1313");
+    if (haunted) num = "1313"; // 1313을 본 사람에게만 풀리는 끝자리
     const d = el.in.value.replace(/-/g, "").slice(2);
     $("#c-no").textContent = `BL${d}-${num}`;
     $("#c-msg").textContent =

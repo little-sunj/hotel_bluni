@@ -105,8 +105,39 @@
     lift.querySelectorAll(".lift__btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
   }
 
+  /* 13층 괴담: 13층에 도착할 때마다 존재하지 않는 1313이 나타났다 사라짐
+     가끔만 나오게 하려면 HAUNT_CHANCE를 1 / 3 처럼 바꾸세요 */
+  const HAUNT_CHANCE = 1;
+
+  function haunt1313() {
+    const grid = panel.querySelector(".room-grid");
+    if (!grid) return;
+    setTimeout(() => {
+      if (panel.dataset.shown !== "13") return;
+      window.BLUNI_HAUNT.mark();
+      const ghost = document.createElement("span");
+      ghost.className = "ghost-room";
+      ghost.setAttribute("aria-hidden", "true");
+      ghost.textContent = "1313";
+      grid.appendChild(ghost);
+      display.classList.add("is-red");
+      ghost.addEventListener("animationend", () => {
+        ghost.remove();
+        display.classList.remove("is-red");
+      });
+    }, 1100);
+  }
+
+  function arrive(target) {
+    up.classList.remove("is-on"); down.classList.remove("is-on");
+    display.classList.remove("is-red");
+    render(target);
+    if (target === "13" && Math.random() < HAUNT_CHANCE) haunt1313();
+  }
+
   function go(target) {
-    clearInterval(timer);
+    clearTimeout(timer);
+    display.classList.remove("is-red");
     const from = ORDER.indexOf(current);
     const to = ORDER.indexOf(target);
     up.classList.toggle("is-on", to > from);
@@ -114,22 +145,22 @@
 
     if (reduce || from === to) {
       display.textContent = target; current = target;
-      up.classList.remove("is-on"); down.classList.remove("is-on");
-      render(target);
+      arrive(target);
       return;
     }
     let i = from;
     const step = to > from ? 1 : -1;
-    timer = setInterval(() => {
+    const tick = () => {
       i += step;
       current = ORDER[i];
       display.textContent = current;
-      if (i === to) {
-        clearInterval(timer);
-        up.classList.remove("is-on"); down.classList.remove("is-on");
-        render(target);
-      }
-    }, 70);
+      if (i === to) { arrive(target); return; }
+      // 13층을 지나칠 때만 유독 오래 멈칫하고 숫자가 붉어짐
+      const stall = current === "13";
+      display.classList.toggle("is-red", stall);
+      timer = setTimeout(tick, stall ? 750 : 70);
+    };
+    timer = setTimeout(tick, 70);
   }
 
   lift.addEventListener("click", (e) => {
@@ -143,6 +174,7 @@
       thirteen += 1;
       if (thirteen >= 3) {
         thirteen = 0;
+        window.BLUNI_HAUNT.mark();
         window.BLUNI_TOAST("1313호는 예약하실 수 없는 객실입니다. 혹시 그 방 번호를 어디서 들으셨나요?");
         if (!reduce) {
           display.textContent = "--";

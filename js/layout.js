@@ -100,6 +100,15 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderFooter);
   else renderFooter();
 
+  /* 1313 괴담 기록: 탭을 닫으면 사라짐 */
+  window.BLUNI_HAUNT = {
+    mark() { try { sessionStorage.setItem("bluni-1313", "1"); } catch (e) { window.__bluni1313 = true; } },
+    seen() {
+      try { return sessionStorage.getItem("bluni-1313") === "1" || location.hash === "#1313"; }
+      catch (e) { return !!window.__bluni1313 || location.hash === "#1313"; }
+    }
+  };
+
   /* 화면 하단 짧은 알림 */
   window.BLUNI_TOAST = function (msg) {
     let t = document.querySelector(".toast");
