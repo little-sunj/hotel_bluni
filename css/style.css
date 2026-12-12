@@ -753,6 +753,38 @@ body.has-hero .site-header.is-scrolled {
   .nametag { right: 12px; }
 }
 
+/* 메인 직원 소개: 사진 아래 연락하기 버튼 */
+.feature-staff__frame { position: relative; }
+.contact-btn {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 16px; padding: 14px 18px;
+  border: 1px solid var(--brass); border-radius: 3px;
+  color: var(--brass-lt); text-decoration: none;
+  background: rgba(184, 147, 90, .06);
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.contact-btn__icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.contact-btn__text { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.35; }
+.contact-btn__text strong { font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 400; letter-spacing: .08em; color: #fff; }
+.contact-btn__text small { font-size: var(--fs-xs); color: var(--mist); }
+.contact-btn__arrow { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.contact-btn:hover, .contact-btn:focus-visible { background: var(--brass); border-color: var(--brass); color: var(--midnight); }
+.contact-btn:hover .contact-btn__text strong, .contact-btn:focus-visible .contact-btn__text strong,
+.contact-btn:hover .contact-btn__text small, .contact-btn:focus-visible .contact-btn__text small { color: var(--midnight); }
+.contact-btn:hover .contact-btn__arrow, .contact-btn:focus-visible .contact-btn__arrow { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) { .contact-btn, .contact-btn__arrow { transition: none; } }
+
+/* 메인 직원 소개: 사진 좌우를 번갈아 배치 */
+.feature-staff--rev { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.feature-staff--rev .feature-staff__photo { order: 2; }
+.feature-staff--rev .nametag { right: auto; left: -14px; }
+.is-navy .feature-staff .kicker { color: var(--brass-lt); }
+@media (max-width: 860px) {
+  .feature-staff--rev { grid-template-columns: 1fr; }
+  .feature-staff--rev .feature-staff__photo { order: 0; }
+  .feature-staff--rev .nametag { left: auto; right: 12px; }
+}
+
 .shifts { margin-top: 8px; }
 .shift-bar {
   display: grid; grid-template-columns: 8fr 8fr 8fr;
@@ -773,6 +805,17 @@ body.has-hero .site-header.is-scrolled {
 .dept ul { list-style: none; margin: 0; padding: 0; }
 .dept li { padding: 6px 0; color: var(--slate); font-size: var(--fs-sm); }
 @media (max-width: 760px) { .depts { grid-template-columns: 1fr; } }
+
+/* 함께 일하는 직원들: 사진 없는 간단 목록 */
+.crew {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px;
+  border-top: 1px solid var(--brass);
+}
+@media (max-width: 860px) { .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.crew__item { padding: 18px 4px; border-bottom: 1px solid var(--rule-light); }
+.crew__item strong { display: block; font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 400; color: var(--navy); margin-bottom: 4px; }
+.crew__item span { font-size: var(--fs-sm); color: var(--slate); }
 
 .staff-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 32px;
