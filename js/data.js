@@ -107,7 +107,7 @@ window.BLUNI_DINING = [
     hoursShort: "07:00 – 21:30",
     /* 라이브 스테이션: 셰프가 손님 앞에서 바로 만들어 내는 코너 */
     stations: [
-      ["일식 스테이션", "즉석 스시와 사시미, 바로 튀겨 내는 덴푸라"],
+      ["일식 스테이션", "류이준 파트장이 눈앞에서 쥐어 내는 스시와 사시미, 바로 튀겨 내는 덴푸라"],
       ["중식 스테이션", "딤섬과 웍에서 볶아 내는 요리"]
     ],
     menuTitle: "뷔페 요금 (성인 1인)",
@@ -170,20 +170,42 @@ window.BLUNI_DINING = [
 ];
 
 /* ---------- 직원 ----------
-   합작 멤버 캐릭터를 추가하려면 아래 빈 자리를 채우세요.
-   photo: "images/파일명.jpg" / 비워 두면 '곧 소개됩니다' 카드로 나옵니다. */
+   합작 멤버 캐릭터는 아래 목록에 추가하세요.
+   feature: true 인 직원은 staff.html 상단에 크게 소개되고, 아래 직원 목록에서는 빠집니다. */
 window.BLUNI_STAFF = [
   {
+    name: "서이헌",
+    feature: true,
+    role: "총지배인",
+    dept: "호텔 블루니",
+    shift: "",
+    photo: "images/staff-iheon.jpg",
+    pos: "52% 30%",
+    line: "고객님의 취향과 직원 한 사람 한 사람의 이름을 기억합니다. 일이 급할수록 목소리가 낮아집니다."
+  },
+  {
     name: "문정우",
+    feature: true,
     role: "벨데스크 벨보이",
     dept: "객실부",
     shift: "이브닝",
     photo: "images/staff-jungwoo.jpg",
     line: "층마다 가장 빠른 길과, 단골 고객님이 좋아하는 창가 쪽을 알고 있습니다."
   },
-  { name: "", role: "프론트 데스크", dept: "객실부", shift: "", photo: "", line: "" },
-  { name: "", role: "컨시어지", dept: "객실부", shift: "", photo: "", line: "" },
-  { name: "", role: "더 코발트 일식 파트장", dept: "식음부", shift: "", photo: "", line: "" }
+  {
+    name: "류이준",
+    feature: true,
+    role: "더 코발트 일식 파트장",
+    dept: "식음부",
+    shift: "이브닝",
+    photo: "images/staff-ijun.jpg",
+    pos: "50% 28%",
+    line: "일식 스테이션에서 스시를 바로 쥐어 냅니다. 기준이 높아서, 스스로 납득하지 못한 한 점은 내지 않습니다."
+  },
+  { name: "연태은", role: "더 코발트 중식 파트장", dept: "식음부", shift: "", photo: "", line: "" },
+  { name: "오정숙", role: "하우스키핑 반장", dept: "객실부", shift: "", photo: "", line: "" },
+  { name: "한도윤", role: "벨데스크 막내 벨보이", dept: "객실부", shift: "", photo: "", line: "" },
+  { name: "강태식", role: "보안요원", dept: "관리부서", shift: "나이트", photo: "", line: "" }
 ];
 
 /* ---------- 층별 안내 (메인 엘리베이터 패널) ---------- */
