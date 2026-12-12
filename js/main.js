@@ -105,27 +105,43 @@
     lift.querySelectorAll(".lift__btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
   }
 
-  /* 13층 괴담: 13층에 도착할 때마다 존재하지 않는 1313이 나타났다 사라짐
+  /* 13층 괴담: 13층에 도착하면 화면 전체가 붉은색·검은색으로 뒤집히고
+     존재하지 않는 1313이 지직거리다 사라진 뒤 정상으로 돌아옴
+     (모바일에서도 한 화면에 보이도록 화면 전체에 띄움)
      가끔만 나오게 하려면 HAUNT_CHANCE를 1 / 3 처럼 바꾸세요 */
   const HAUNT_CHANCE = 1;
+  const HAUNT_MS = 1600;
+  let haunting = false;
 
   function haunt1313() {
-    const grid = panel.querySelector(".room-grid");
-    if (!grid) return;
+    if (haunting) return;
     setTimeout(() => {
-      if (panel.dataset.shown !== "13") return;
+      if (panel.dataset.shown !== "13" || haunting) return;
+      haunting = true;
       window.BLUNI_HAUNT.mark();
-      const ghost = document.createElement("span");
-      ghost.className = "ghost-room";
-      ghost.setAttribute("aria-hidden", "true");
-      ghost.textContent = "1313";
-      grid.appendChild(ghost);
+      const root = document.documentElement;
+      const parts = [];
+      if (!reduce) {
+        const veil = document.createElement("div");
+        veil.className = "haunt-veil";
+        root.appendChild(veil);
+        parts.push(veil);
+        root.classList.add("is-haunted");
+      }
+      const glitch = document.createElement("div");
+      glitch.className = "haunt-glitch";
+      glitch.setAttribute("aria-hidden", "true");
+      glitch.innerHTML = '<span class="haunt-glitch__num" data-text="1313">1313</span>';
+      root.appendChild(glitch);
+      parts.push(glitch);
       display.classList.add("is-red");
-      ghost.addEventListener("animationend", () => {
-        ghost.remove();
+      setTimeout(() => {
+        root.classList.remove("is-haunted");
+        parts.forEach((el) => el.remove());
         display.classList.remove("is-red");
-      });
-    }, 1100);
+        haunting = false;
+      }, HAUNT_MS);
+    }, 500);
   }
 
   function arrive(target) {
