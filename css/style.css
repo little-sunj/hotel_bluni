@@ -480,8 +480,13 @@ body.has-hero .site-header.is-scrolled {
 .floor-panel .text-link { display: inline-block; margin-top: 28px; }
 
 .room-grid {           /* 객실층 호수 표시 */
-  display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px;
+  /* minmax(0, 1fr): 4자리 호수(1001~)가 칸을 밀어내 화면 밖으로 넘치지 않게 */
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px;
   margin-top: 28px; max-width: 520px;
+}
+.directory > * { min-width: 0; }
+@media (max-width: 560px) {
+  .room-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 .room-grid span {
   aspect-ratio: 1; display: grid; place-items: center;
