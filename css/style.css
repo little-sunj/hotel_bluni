@@ -1,27 +1,27 @@
 /* =========================================================
    HOTEL BLUNI — 공통 스타일
-   팔레트: 미드나잇 네이비 / 코발트 / 브라스 골드 / 포슬린 화이트
+   팔레트: 미드나잇 네이비 / 코발트 / 샴페인 골드 / 아이보리
    ========================================================= */
 
 :root {
-  --midnight: #0C1631;
-  --navy: #14234B;
+  --midnight: #0E1730;
+  --navy: #16213F;
   --navy-2: #1B2D5C;
   --cobalt: #2B4A9C;
-  --brass: #B8935A;
-  --brass-lt: #DCC290;
-  --brass-dk: #7E6030;   /* 밝은 배경 위 금색 글자용 (대비 확보) */
-  --porcelain: #F4F5F8;
+  --brass: #C3A169;
+  --brass-lt: #DCC8A0;
+  --brass-dk: #8A6B37;   /* 밝은 배경 위 금색 글자용 (대비 확보) */
+  --porcelain: #F7F5F0;   /* 아이보리 */
   --white: #FFFFFF;
-  --ink: #161D31;
-  --slate: #59627A;
+  --ink: #1B2236;
+  --slate: #5F6579;
   --mist: #A9B2CC;       /* 어두운 배경 위 보조 글자 */
-  --rule-dark: rgba(220, 194, 144, 0.28);
-  --rule-light: rgba(22, 29, 49, 0.14);
+  --rule-dark: rgba(195, 161, 105, 0.26);
+  --rule-light: rgba(70, 56, 24, 0.14);
 
   --font-body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-serif: "Gowun Batang", "Nanum Myeongjo", serif;
-  --font-mark: "Bodoni Moda", "Didot", "Bodoni 72", serif;
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+  --font-mark: "Noto Serif KR", "Nanum Myeongjo", serif;
 
   /* 타입 스케일 (12 / 14 / 16 / 21 / 28 / 36 / 48 / 64) */
   --fs-xs: 0.75rem;
@@ -1428,3 +1428,53 @@ html.is-haunted body { filter: invert(1) grayscale(1) contrast(1.8); }
 
 /* 다이닝 상단 배경: 저녁 레스토랑 사진이 조금 더 보이도록 */
 .page-top__bg--bright { opacity: .45; object-position: 50% 60%; }
+
+/* =========================================================
+   리뉴얼 (2026-12): 블룸 소개 HTML과 같은 톤
+   가는 세리프 제목 · 자간 넓은 영문 라벨 · 얇은 금색 선 · 평면 골드
+   ========================================================= */
+h1, h2, h3, h4 { font-weight: 400; letter-spacing: -0.005em; }
+h1 { font-weight: 300; line-height: 1.28; }
+h3, h4 { font-weight: 500; }
+
+/* 섹션 표지: 이탤릭 대신 자간 넓은 영문 대문자 + 짧은 금색 선 */
+.kicker {
+  font-family: var(--font-body); font-style: normal;
+  font-size: 0.6875rem; font-weight: 500;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.kicker::after { content: ""; display: block; width: 24px; height: 1px; background: currentColor; margin-top: 14px; opacity: .8; }
+.hero__where { font-size: 0.75rem; letter-spacing: 0.14em; font-weight: 500; }
+
+/* 객실·다이닝 영문명도 같은 라벨 형식 */
+.room__en, .venue__en {
+  font-family: var(--font-body); font-style: normal;
+  font-size: 0.6875rem; font-weight: 500;
+  letter-spacing: 0.28em; text-transform: uppercase;
+}
+
+/* 로고 */
+.brand__mark { font-weight: 300; letter-spacing: 0.32em; font-size: 1.375rem; }
+.brand__sub { font-size: 0.625rem; letter-spacing: 0.38em; }
+
+/* 숫자(층·가격·예약번호)는 가는 세리프 */
+.num, .floor-panel__num, .venue__floor, .ffloor__num, .confirm__no, .venue-list .fl, .steps .n { font-weight: 300; }
+.venue-list strong { font-weight: 500; }
+.staff-card__empty { font-style: normal; font-weight: 300; }
+
+/* 버튼·링크: 각진 평면, 넓은 자간 */
+.btn { border-radius: 0; font-weight: 500; letter-spacing: 0.12em; }
+.text-link { font-weight: 500; letter-spacing: 0.06em; }
+
+/* 이름표: 그라데이션 걷고 평면 골드 */
+.nametag {
+  background: var(--brass); border-radius: 0; box-shadow: none;
+  color: var(--midnight); padding: 10px 18px;
+  font-size: 0.625rem; letter-spacing: 0.22em;
+}
+.nametag b { font-weight: 400; letter-spacing: 0.2em; color: var(--midnight); }
+
+/* 그림자 덜어내기 */
+.lift { box-shadow: 0 24px 48px -28px rgba(0, 0, 0, .5); }
+.is-navy .kicker { color: var(--brass-lt); }
